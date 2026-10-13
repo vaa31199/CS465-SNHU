@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TripCard } from '../trip-card/trip-card';
+import { Authentication } from '../services/authentication';
 
 import { TripData } from '../services/trip-data';
-// import { Trip } from '../models/trip'; 
-import { trips } from '../data/trips'; // Whenever this import statement and its method are uncommented, the display works?
+import { Trip } from '../models/trip'; 
+// import { trips } from '../data/trips';
 
 import { Router } from '@angular/router';
 
@@ -19,13 +20,14 @@ import { Router } from '@angular/router';
 
 export class TripListing implements OnInit {
   
-  // trips!: Trip[]; 
-  trips: Array<any> = trips; // Whenever I uncomment this method, the display works correctly?
+  trips!: Trip[]; 
+  // trips: Array<any> = trips;
   message: string = '';
   
   constructor(
     private tripData: TripData,
-    private router: Router) {
+    private router: Router,
+    private authentication: Authentication) {
     console.log('trip-listing constructor');
   }
 
@@ -54,5 +56,9 @@ export class TripListing implements OnInit {
   ngOnInit(): void {
     console.log('ngOnInit');
     this.getStuff();
+  }
+
+  public isLoggedIn() {
+    return this.authentication.isLoggedIn();
   }
 }
