@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TripCard } from '../trip-card/trip-card';
 import { Authentication } from '../services/authentication';
@@ -19,12 +19,17 @@ import { Router } from '@angular/router';
 })
 
 export class TripListing implements OnInit {
-  
+  /** 
   trips!: Trip[]; 
   // trips: Array<any> = trips;
   message: string = '';
+  */
+
+  trips = signal<Trip[]>([]);
+  message = signal<string>('');
   
   constructor(
+    private cdr: ChangeDetectorRef, // 2-Line test
     private tripData: TripData,
     private router: Router,
     private authentication: Authentication) {
@@ -39,13 +44,14 @@ export class TripListing implements OnInit {
     this.tripData.getTrips()
       .subscribe({
         next: (value:any) => {
-          this.trips = value;
+          this.trips.set(value); // I COMPLETELY MISSED THE FIX HERE, FUCK
+          this.cdr.detectChanges(); // 2-Line test
           if(value.length > 0) {
-            this.message = 'There are ' + value.length + ' trips available.';
+            this.message.set('There are ' + value.length + ' trips available.');
           } else {
-            this.message = 'There are no trips available.';
+            this.message.set('There are no trips available.');
           }
-          console.log(this.message);
+          console.log(this.message());
         },
         error: (error: any) => {
           console.log('Error: ' + error);
@@ -56,6 +62,7 @@ export class TripListing implements OnInit {
   ngOnInit(): void {
     console.log('ngOnInit');
     this.getStuff();
+    // console.log(this.isLoggedIn());
   }
 
   public isLoggedIn() {

@@ -3,7 +3,7 @@
         <h2>Login</h2>
         <form (ngSubmit)="onLoginSubmit()">
         <div role="alert" *ngIf="formError" class="alert alert-danger">
-            {{ formError }}
+            {{ formError() }}
         </div>
         <div class="form-group">
             <label for="name">Name</label>
